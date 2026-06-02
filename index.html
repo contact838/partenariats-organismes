@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lectulis Partenaires — Programme de Formation Littéraire</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,500;1,7..72,300;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --ink:      #12181f;
+  --ink-soft: #2d3a47;
+  --muted:    #6b7a8a;
+  --light:    #9aabb8;
+  --paper:    #f5f3ef;
+  --paper-2:  #edeae4;
+  --white:    #ffffff;
+  --accent:   #1a5fa8;
+  --acc-l:    #e8f0fb;
+  --teal:     #0e7a5a;
+  --teal-l:   #e3f5ee;
+  --gold:     #a07020;
+  --gold-l:   #faf0dc;
+  --border:   rgba(18,24,31,0.09);
+  --shadow:   0 2px 16px rgba(18,24,31,0.07);
+  --r:        14px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Syne', sans-serif; background: var(--paper); color: var(--ink); overflow-x: hidden; }
+
+/* ── TOPBAR ── */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(18,24,31,0.96);
+  backdrop-filter: blur(12px);
+  padding: 0 40px;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topbar-brand {
+  font-family: 'Literata', serif;
+  font-size: 20px; font-weight: 500;
+  color: var(--white);
+  text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.topbar-brand span { color: #6992c7; }
+.topbar-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.15); }
+.topbar-label { font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); }
+.topbar-nav { display: flex; align-items: center; gap: 28px; }
+.topbar-nav a { font-size: 13px; color: rgba(255,255,255,0.6); text-decoration: none; transition: color 0.2s; }
+.topbar-nav a:hover { color: var(--white); }
+.topbar-cta {
+  background: var(--accent); color: var(--white);
+  padding: 8px 20px; border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  text-decoration: none; transition: all 0.2s;
+}
+.topbar-cta:hover { background: #1550a0; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 120px 40px 80px;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  background: var(--ink);
+}
+
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(105,146,199,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(105,146,199,0.04) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -200px; right: -100px;
+  width: 700px; height: 700px;
+  background: radial-gradient(circle, rgba(26,95,168,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-glow-2 {
+  position: absolute;
+  bottom: -150px; left: -100px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(14,122,90,0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+  display: grid; grid-template-columns: 1fr 420px; gap: 80px; align-items: center;
+}
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(105,146,199,0.12);
+  border: 1px solid rgba(105,146,199,0.2);
+  color: #6992c7; font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 50px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+  font-family: 'Literata', serif;
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 400; line-height: 1.12;
+  color: var(--white); margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 em { font-style: italic; color: #6992c7; }
+.hero h1 strong { font-weight: 700; }
+
+.hero-desc {
+  font-size: 16px; color: rgba(255,255,255,0.55);
+  line-height: 1.8; max-width: 500px; margin-bottom: 44px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-btns {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-hero-primary {
+  background: var(--accent); color: var(--white);
+  padding: 14px 28px; border-radius: 10px;
+  font-size: 14px; font-weight: 600;
+  text-decoration: none; transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hero-primary:hover { background: #1550a0; transform: translateY(-2px); }
+
+.btn-hero-ghost {
+  color: rgba(255,255,255,0.6);
+  padding: 14px 24px; border-radius: 10px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none; transition: all 0.25s;
+  border: 1px solid rgba(255,255,255,0.12);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-hero-ghost:hover { border-color: rgba(255,255,255,0.35); color: var(--white); }
+
+/* Card hero droite */
+.hero-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r);
+  padding: 32px 28px;
+  animation: fadeUp 0.6s 0.2s ease both;
+  backdrop-filter: blur(8px);
+}
+
+.hero-card-title {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 20px;
+}
+
+.org-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+.org-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  font-size: 13px; color: rgba(255,255,255,0.7);
+  transition: all 0.2s;
+}
+.org-item:hover { background: rgba(105,146,199,0.1); color: var(--white); }
+
+.org-dot { width: 7px; height: 7px; border-radius: 50%; background: #6992c7; flex-shrink: 0; }
+
+.hero-stats {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hero-stat {
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px; padding: 14px;
+  text-align: center;
+}
+.hero-stat-num {
+  font-family: 'Literata', serif;
+  font-size: 26px; font-weight: 500;
+  color: var(--white); line-height: 1;
+  margin-bottom: 4px;
+}
+.hero-stat-lbl { font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+/* ── SECTIONS COMMUNES ── */
+section { padding: 96px 40px; }
+.section-inner { max-width: 1100px; margin: 0 auto; }
+.section-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-family: 'Literata', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400; line-height: 1.2;
+  color: var(--ink); margin-bottom: 14px;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.section-sub {
+  font-size: 15px; color: var(--muted);
+  line-height: 1.75; max-width: 580px;
+  margin-bottom: 56px;
+}
+
+/* ── POUR QUI ── */
+.pour-qui { background: var(--white); }
+
+.profiles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.profile-card {
+  border: 1px solid var(--border); border-radius: var(--r);
+  padding: 32px 26px; background: var(--paper);
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.profile-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.profile-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+.profile-card:hover::before { transform: scaleX(1); }
+
+.profile-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+.profile-card h3 {
+  font-family: 'Literata', serif;
+  font-size: 20px; font-weight: 400;
+  color: var(--ink); margin-bottom: 10px;
+}
+.profile-card p { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+
+/* ── ACCOMPAGNATRICE ── */
+.accompagnatrice { background: var(--paper); }
+
+.coach-layout {
+  display: grid; grid-template-columns: 360px 1fr; gap: 48px; align-items: start;
+}
+
+.coach-card {
+  background: var(--ink); border-radius: var(--r);
+  padding: 36px 32px; position: sticky; top: 80px;
+}
+
+.coach-badge {
+  display: inline-block;
+  background: rgba(105,199,140,0.15);
+  border: 1px solid rgba(105,199,140,0.25);
+  color: #3d8a6b; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 4px 12px; border-radius: 50px;
+  margin-bottom: 20px;
+}
+
+.coach-avatar {
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, #6992c7, #1a5fa8);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; margin-bottom: 16px;
+}
+
+.coach-name {
+  font-family: 'Literata', serif;
+  font-size: 22px; font-weight: 500;
+  color: var(--white); margin-bottom: 4px;
+}
+
+.coach-role { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; }
+
+.coach-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 20px 0; }
+
+.coach-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+
+.coach-stat {
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px; padding: 12px;
+  text-align: center;
+}
+.coach-stat-val {
+  font-family: 'Literata', serif;
+  font-size: 20px; font-weight: 500;
+  color: #6992c7; line-height: 1;
+  margin-bottom: 3px;
+}
+.coach-stat-lbl { font-size: 10px; color: rgba(255,255,255,0.4); line-height: 1.4; }
+
+.coach-modules { display: flex; flex-direction: column; gap: 6px; }
+.coach-module {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 7px;
+  font-size: 12px; color: rgba(255,255,255,0.65);
+}
+.coach-module-dot { width: 6px; height: 6px; border-radius: 50%; background: #6992c7; flex-shrink: 0; }
+
+.coach-mention {
+  margin-top: 20px; padding: 12px 14px;
+  background: rgba(26,95,168,0.12);
+  border-left: 3px solid #6992c7;
+  border-radius: 0 8px 8px 0;
+  font-size: 11px; color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* Droite coach */
+.coach-details { display: flex; flex-direction: column; gap: 20px; }
+
+.detail-block {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: var(--r); overflow: hidden;
+}
+
+.detail-head {
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--paper);
+}
+.detail-head-icon {
+  width: 28px; height: 28px; background: var(--white);
+  border: 1px solid var(--border); border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+}
+.detail-head-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+
+.detail-body { padding: 20px; }
+
+.detail-body p {
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.75;
+}
+
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: var(--acc-l); color: var(--accent);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 50px;
+  border: 1px solid rgba(26,95,168,0.15);
+}
+.tag.teal { background: var(--teal-l); color: var(--teal); border-color: rgba(14,122,90,0.15); }
+.tag.gold { background: var(--gold-l); color: var(--gold); border-color: rgba(160,112,32,0.15); }
+
+.quote-block {
+  background: var(--acc-l);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 16px 20px;
+  font-size: 14px; color: var(--ink-soft);
+  line-height: 1.7; font-style: italic;
+}
+
+.module-pills { display: flex; flex-direction: column; gap: 8px; }
+.module-pill {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 13px; color: var(--ink-soft);
+}
+.module-num {
+  width: 28px; height: 28px;
+  background: var(--accent); color: var(--white);
+  border-radius: 7px; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.module-num.gratuit { background: var(--teal); }
+
+.avantage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.avantage-item {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 14px;
+  background: var(--paper); border-radius: 9px;
+  border: 1px solid var(--border);
+}
+.avantage-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+.avantage-item h4 { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
+.avantage-item p { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+/* ── COMMENT ÇA MARCHE ── */
+.comment { background: var(--ink); }
+.comment .section-title { color: var(--white); }
+.comment .section-sub { color: rgba(255,255,255,0.5); }
+.comment .section-eyebrow { color: var(--gold); }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+
+.step {
+  padding: 40px 32px; background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--r); position: relative;
+  transition: background 0.3s;
+}
+.step:hover { background: rgba(255,255,255,0.05); }
+
+.step-num {
+  font-family: 'Literata', serif;
+  font-size: 64px; font-weight: 300;
+  color: rgba(105,146,199,0.15);
+  line-height: 1; margin-bottom: 16px;
+  transition: color 0.3s;
+}
+.step:hover .step-num { color: rgba(105,146,199,0.3); }
+
+.step-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+
+.step h3 {
+  font-family: 'Literata', serif;
+  font-size: 20px; font-weight: 400;
+  color: var(--white); margin-bottom: 10px;
+}
+.step p { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+.step-arrow {
+  position: absolute; right: -14px; top: 50%;
+  transform: translateY(-50%);
+  width: 28px; height: 28px;
+  background: rgba(105,146,199,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10; color: #6992c7; font-size: 12px;
+}
+
+/* ── MODULES ── */
+.modules-section { background: var(--paper-2); }
+
+.modules-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+.module-card {
+  border-radius: var(--r); overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.3s; cursor: default;
+}
+.module-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+
+.module-card-head {
+  padding: 20px 18px 14px;
+  background: var(--ink); text-align: center;
+}
+.module-card-num {
+  font-family: 'Literata', serif;
+  font-size: 28px; font-weight: 400;
+  color: rgba(255,255,255,0.2); line-height: 1; margin-bottom: 8px;
+}
+.module-card-icon { font-size: 24px; display: block; margin-bottom: 8px; }
+.module-card-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 10px; border-radius: 50px;
+  background: rgba(14,122,90,0.2); color: #3d8a6b;
+}
+.module-card-badge.payant {
+  background: rgba(105,146,199,0.15); color: #6992c7;
+}
+
+.module-card-body { padding: 16px 18px; background: var(--white); }
+.module-card-title {
+  font-size: 13px; font-weight: 600;
+  color: var(--ink); margin-bottom: 6px; line-height: 1.4;
+}
+.module-card-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ── GARANTIES ── */
+.garanties { background: var(--white); }
+.garanties-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.garantie-card {
+  padding: 28px 24px;
+  border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--paper); transition: all 0.3s;
+}
+.garantie-card:hover { border-color: rgba(26,95,168,0.3); box-shadow: var(--shadow); }
+.garantie-icon { font-size: 28px; margin-bottom: 14px; display: block; }
+.garantie-card h3 {
+  font-family: 'Literata', serif; font-size: 18px; font-weight: 400;
+  color: var(--ink); margin-bottom: 8px;
+}
+.garantie-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* ── CTA FINAL ── */
+.cta-section {
+  background: var(--ink); padding: 96px 40px; text-align: center;
+}
+.cta-inner { max-width: 680px; margin: 0 auto; }
+.cta-section h2 {
+  font-family: 'Literata', serif;
+  font-size: clamp(30px, 4vw, 48px); font-weight: 400;
+  color: var(--white); margin-bottom: 16px; line-height: 1.2;
+}
+.cta-section h2 em { font-style: italic; color: #6992c7; }
+.cta-section p { font-size: 16px; color: rgba(255,255,255,0.45); margin-bottom: 40px; line-height: 1.7; }
+
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+.btn-cta-primary {
+  background: var(--accent); color: var(--white);
+  padding: 16px 36px; border-radius: 10px;
+  font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: all 0.25s;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-cta-primary:hover { background: #1550a0; transform: translateY(-2px); }
+
+.btn-cta-ghost {
+  color: rgba(255,255,255,0.6);
+  padding: 16px 28px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; transition: all 0.25s;
+  border: 1px solid rgba(255,255,255,0.14);
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.btn-cta-ghost:hover { border-color: rgba(255,255,255,0.35); color: var(--white); }
+
+.cta-trust {
+  display: flex; justify-content: center; gap: 24px;
+  margin-top: 28px; flex-wrap: wrap;
+}
+.cta-trust-item { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+/* ── FOOTER ── */
+footer {
+  background: #0c1218; padding: 28px 40px;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+}
+.footer-brand {
+  font-family: 'Literata', serif; font-size: 18px; font-weight: 500;
+  color: var(--white);
+}
+.footer-brand span { color: #6992c7; }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-links a:hover { color: rgba(255,255,255,0.6); }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.2); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .coach-layout { grid-template-columns: 1fr; }
+  .coach-card { position: static; }
+  .modules-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  section { padding: 64px 20px; }
+  .hero { padding: 100px 20px 60px; }
+  .profiles-grid, .garanties-grid, .steps-grid { grid-template-columns: 1fr; }
+  .avantage-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 0 20px; }
+  .topbar-nav { display: none; }
+  .step-arrow { display: none; }
+}
+@media (max-width: 500px) {
+  .modules-grid { grid-template-columns: 1fr; }
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOPBAR ── -->
+<nav class="topbar">
+  <a href="#" class="topbar-brand">Lectulis<span>.</span>fr</a>
+  <div class="topbar-sep"></div>
+  <span class="topbar-label">Partenaires</span>
+  <nav class="topbar-nav">
+    <a href="#pour-qui">Pour qui ?</a>
+    <a href="#accompagnatrice">Nos formateurs</a>
+    <a href="#modules">Modules</a>
+    <a href="#contact">Contact</a>
+    <a href="https://organisme.lectulis.fr" class="topbar-cta">Participer au sondage</a>
+  </nav>
+</nav>
+
+<!-- ── HERO ── -->
+<header class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">🤝 Programme de partenariat — 2026</div>
+      <h1>
+        Lectulis<br>
+        <em>accompagne</em><br>
+        <strong>vos membres</strong>
+      </h1>
+      <p class="hero-desc">
+        Un programme de formation littéraire clé en main, co-brandé, animé par
+        des formateurs certifiés — offert gratuitement à vos membres pour démarrer.
+        Zéro gestion administrative. Zéro risque financier.
+      </p>
+      <div class="hero-btns">
+        <a href="https://organisme.lectulis.fr" class="btn-hero-primary">
+          📋 Participer au Sondage Littéraire
+        </a>
+        <a href="dossier_partenariat_lectulis.pdf" download="Dossier_Partenariat_Lectulis.pdf" class="btn-hero-ghost">
+          📄 Télécharger le dossier
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <p class="hero-card-title">Votre structure est concernée si…</p>
+      <div class="org-list">
+        <div class="org-item"><div class="org-dot"></div>Vous fédérez des francophones autour de la culture</div>
+        <div class="org-item"><div class="org-dot"></div>Vos membres ont des projets d'écriture non accompagnés</div>
+        <div class="org-item"><div class="org-dot"></div>Vous cherchez à enrichir votre programmation</div>
+        <div class="org-item"><div class="org-dot"></div>Votre public aspire à écrire et à publier</div>
+        <div class="org-item"><div class="org-dot"></div>Vous opérez dans un pays francophone ou bilingue</div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">5</div>
+          <div class="hero-stat-lbl">modules de formation disponibles</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1er</div>
+          <div class="hero-stat-lbl">module toujours gratuit</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">90</div>
+          <div class="hero-stat-lbl">minutes par atelier</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">0 €</div>
+          <div class="hero-stat-lbl">coût pour votre structure</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ── POUR QUI ── -->
+<section class="pour-qui" id="pour-qui">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Nos partenaires</p>
+    <h2 class="section-title reveal">Un programme conçu pour <em>toutes les structures</em> francophones</h2>
+    <p class="section-sub reveal">Quelle que soit votre organisation, si vous réunissez des francophones passionnés par la langue et la création, Lectulis a quelque chose pour vous.</p>
+
+    <div class="profiles-grid">
+      <div class="profile-card reveal">
+        <span class="profile-icon">🏛</span>
+        <h3>Instituts & centres culturels</h3>
+        <p>Alliances Françaises, instituts Cervantès, centres culturels — enrichissez votre programmation sans charge supplémentaire, avec un contenu co-brandé valorisant.</p>
+      </div>
+      <div class="profile-card reveal">
+        <span class="profile-icon">📚</span>
+        <h3>Bibliothèques & médiathèques</h3>
+        <p>Vos adhérents lisent, mais certains rêvent d'écrire. Lectulis transforme vos lecteurs en auteurs, avec un accompagnement expert accessible depuis chez eux.</p>
+      </div>
+      <div class="profile-card reveal">
+        <span class="profile-icon">✍️</span>
+        <h3>Associations & clubs littéraires</h3>
+        <p>Donnez à votre communauté d'auteurs un cadre structuré et professionnel pour progresser — de l'idée au manuscrit jusqu'à la publication.</p>
+      </div>
+      <div class="profile-card reveal">
+        <span class="profile-icon">🌍</span>
+        <h3>Écoles de langues & FLE</h3>
+        <p>Vos apprenants avancés maîtrisent le français — la prochaine étape naturelle est la création littéraire. Lectulis est cette étape.</p>
+      </div>
+      <div class="profile-card reveal">
+        <span class="profile-icon">🎓</span>
+        <h3>Universités & départements Lettres</h3>
+        <p>Complétez votre offre académique avec des ateliers pratiques animés par des professionnels de l'édition et du coaching d'écriture.</p>
+      </div>
+      <div class="profile-card reveal">
+        <span class="profile-icon">🏢</span>
+        <h3>Entreprises & organismes scientifiques</h3>
+        <p>Chercheurs, ingénieurs, experts — vulgariser et écrire clairement est une compétence. Nos formateurs spécialisés vous accompagnent.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ACCOMPAGNATRICE ── -->
+<section class="accompagnatrice" id="accompagnatrice">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Nos formateurs certifiés</p>
+    <h2 class="section-title reveal">Une <em>expertise humaine</em> au service de vos membres</h2>
+    <p class="section-sub reveal">Chaque formateur Lectulis est rigoureusement sélectionné. Voici le profil de notre première formatrice certifiée — un exemple concret de l'expertise que nous déployons pour vos ateliers.</p>
+
+    <div class="coach-layout">
+
+      <!-- Carte formateur anonymisée -->
+      <div class="coach-card reveal">
+        <span class="coach-badge">✓ Certifiée Lectulis</span>
+        <div class="coach-avatar">✍️</div>
+        <div class="coach-name">Formatrice Certifiée</div>
+        <div class="coach-role">Coach d'écriture · Experte éditoriale · France</div>
+
+        <div class="coach-divider"></div>
+
+        <div class="coach-stats">
+          <div class="coach-stat">
+            <div class="coach-stat-val">900+</div>
+            <div class="coach-stat-lbl">Score Voltaire (niveau expert)</div>
+          </div>
+          <div class="coach-stat">
+            <div class="coach-stat-val">15 ans</div>
+            <div class="coach-stat-lbl">d'expérience éditoriale</div>
+          </div>
+          <div class="coach-stat">
+            <div class="coach-stat-val">5 ans</div>
+            <div class="coach-stat-lbl">en formation FLE</div>
+          </div>
+          <div class="coach-stat">
+            <div class="coach-stat-val">5/5</div>
+            <div class="coach-stat-lbl">intérêt pour Lectulis</div>
+          </div>
+        </div>
+
+        <div class="coach-divider"></div>
+
+        <p style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:10px;">Modules validés</p>
+        <div class="coach-modules">
+          <div class="coach-module"><div class="coach-module-dot"></div>Module 1 — De l'idée au manuscrit</div>
+          <div class="coach-module"><div class="coach-module-dot"></div>Module 2 — Structurer son roman</div>
+          <div class="coach-module"><div class="coach-module-dot"></div>Module 3 — Réécriture & révision</div>
+        </div>
+
+        <div class="coach-mention">
+          🔒 La mise en relation avec nos formateurs se fait exclusivement via Lectulis. Aucun contact direct n'est communiqué aux partenaires.
+        </div>
+      </div>
+
+      <!-- Détails formateur -->
+      <div class="coach-details">
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">💼</div>
+            <span class="detail-head-title">Parcours & expertise</span>
+          </div>
+          <div class="detail-body">
+            <p>
+              Depuis plus de 15 ans, notre formatrice accompagne les auteurs de l'idée
+              à la publication. Elle a travaillé 10 ans en maison d'édition en gestion
+              complète des manuscrits : sélection, amélioration du texte avec l'auteur,
+              correction, mise en page, création de couverture, dépôt légal à la BnF.
+              <br><br>
+              Elle forme également des salariés en FLE depuis 5 ans et prépare des
+              candidats à la Certification Voltaire depuis 7 ans — en groupes ou en
+              individuel, sur site ou en visioconférence.
+            </p>
+          </div>
+        </div>
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">🎓</div>
+            <span class="detail-head-title">Certifications & formations</span>
+          </div>
+          <div class="detail-body">
+            <div class="tag-row">
+              <span class="tag">Certification Voltaire — Expert 900+</span>
+              <span class="tag teal">DEA Biologie-Santé</span>
+              <span class="tag">Expérience éditoriale (maison d'édition)</span>
+              <span class="tag teal">Publication littéraire personnelle</span>
+              <span class="tag gold">Formation FLE (5 ans)</span>
+              <span class="tag gold">Coach écriture (depuis 2009)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">💬</div>
+            <span class="detail-head-title">Témoignage d'adaptation pédagogique</span>
+          </div>
+          <div class="detail-body">
+            <div class="quote-block">
+              "J'ai animé récemment deux formations en entreprise avec deux difficultés
+              majeures au départ : les participants n'avaient aucune motivation, et le
+              niveau réel était très différent du niveau commandé. Au cours des séances,
+              j'ai transformé le programme selon les besoins réels des participants —
+              et ils sont repartis avec davantage de satisfaction."
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">📋</div>
+            <span class="detail-head-title">Modules animés & disponibilités</span>
+          </div>
+          <div class="detail-body">
+            <div class="module-pills" style="margin-bottom:16px;">
+              <div class="module-pill">
+                <div class="module-num gratuit">1</div>
+                De l'idée au manuscrit — Les 5 piliers narratifs
+                <span style="margin-left:auto;font-size:11px;color:var(--teal);font-weight:600;">GRATUIT</span>
+              </div>
+              <div class="module-pill">
+                <div class="module-num">2</div>
+                Structurer et finir son roman
+              </div>
+              <div class="module-pill">
+                <div class="module-num">3</div>
+                Réécriture et révision avec bêta-lecteurs
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Mardi matin</span>
+              <span class="tag">Mercredi matin</span>
+              <span class="tag">Jeudi matin</span>
+              <span class="tag">Vendredi matin</span>
+              <span class="tag teal">3 à 4 sessions / mois</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">💡</div>
+            <span class="detail-head-title">Idée de module proposée par notre formatrice</span>
+          </div>
+          <div class="detail-body">
+            <div class="quote-block" style="background:var(--gold-l);border-left-color:var(--gold);color:var(--ink-soft);">
+              <strong style="color:var(--gold);">Module "Cadre légal de l'édition"</strong> —
+              "On ne vend pas n'importe quoi. Le droit d'auteur (texte et image),
+              la protection d'un manuscrit, le plagiat, l'ISBN, les mentions légales,
+              la déclaration à la BnF, le dépôt légal."
+              <br><br>
+              <em style="font-size:12px;color:var(--muted);">Suggestion de notre formatrice — potentiellement ajouté au programme 2027.</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-block reveal">
+          <div class="detail-head">
+            <div class="detail-head-icon">⭐</div>
+            <span class="detail-head-title">Pourquoi travailler avec un formateur Lectulis</span>
+          </div>
+          <div class="detail-body">
+            <div class="avantage-grid">
+              <div class="avantage-item">
+                <span class="avantage-icon">🎯</span>
+                <div>
+                  <h4>Expertise double</h4>
+                  <p>Maîtrise littéraire et pédagogique — nos formateurs écrivent ET forment.</p>
+                </div>
+              </div>
+              <div class="avantage-item">
+                <span class="avantage-icon">🌐</span>
+                <div>
+                  <h4>100% visioconférence</h4>
+                  <p>Accessible depuis n'importe quelle antenne ou domicile, partout dans le monde.</p>
+                </div>
+              </div>
+              <div class="avantage-item">
+                <span class="avantage-icon">📊</span>
+                <div>
+                  <h4>Rapport post-atelier</h4>
+                  <p>Synthèse complète transmise sous 48h après chaque session.</p>
+                </div>
+              </div>
+              <div class="avantage-item">
+                <span class="avantage-icon">🔄</span>
+                <div>
+                  <h4>Adaptation pédagogique</h4>
+                  <p>Programme ajusté en temps réel selon le niveau et les besoins du groupe.</p>
+                </div>
+              </div>
+              <div class="avantage-item">
+                <span class="avantage-icon">✅</span>
+                <div>
+                  <h4>Équipement pro garanti</h4>
+                  <p>Micro externe, webcam HD, connexion filaire, fond neutre — qualité certifiée.</p>
+                </div>
+              </div>
+              <div class="avantage-item">
+                <span class="avantage-icon">🔒</span>
+                <div>
+                  <h4>Gestion Lectulis</h4>
+                  <p>Vous ne gérez rien — inscriptions, Zoom, replay, facturation : c'est nous.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMMENT ÇA MARCHE ── -->
+<section class="comment" id="comment">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Processus</p>
+    <h2 class="section-title reveal">Comment ça <em>fonctionne</em></h2>
+    <p class="section-sub reveal">Trois étapes simples pour lancer votre programme littéraire — du premier contact au premier atelier, en moins de 8 semaines.</p>
+
+    <div class="steps-grid">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <span class="step-icon">📋</span>
+        <h3>Sondage Littéraire</h3>
+        <p>Répondez à notre sondage en 8 minutes. Vos réponses nous permettent de construire une proposition tarifaire adaptée à votre zone géographique et à votre public.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <span class="step-icon">🤝</span>
+        <h3>Accord & signature</h3>
+        <p>Un appel de découverte de 30 minutes, puis signature du cahier des charges partenaire. Lectulis sélectionne le formateur, prépare les supports et lance la communication.</p>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <span class="step-icon">🎓</span>
+        <h3>Premier atelier</h3>
+        <p>Le Module 1 est offert gratuitement à vos membres. Rapport de satisfaction sous 48h. Vous décidez ensuite de la suite — sans engagement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MODULES ── -->
+<section class="modules-section" id="modules">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Programme</p>
+    <h2 class="section-title reveal">5 modules, un <em>parcours complet</em></h2>
+    <p class="section-sub reveal">De l'idée initiale jusqu'à la promotion du livre — vos membres progressent étape par étape, à leur rythme.</p>
+
+    <div class="modules-grid">
+      <div class="module-card reveal">
+        <div class="module-card-head">
+          <div class="module-card-num">01</div>
+          <span class="module-card-icon">💡</span>
+          <span class="module-card-badge">Gratuit</span>
+        </div>
+        <div class="module-card-body">
+          <div class="module-card-title">De l'idée au manuscrit</div>
+          <div class="module-card-desc">Les 5 piliers narratifs fondamentaux pour démarrer son histoire.</div>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-card-head">
+          <div class="module-card-num">02</div>
+          <span class="module-card-icon">🏗</span>
+          <span class="module-card-badge payant">Payant</span>
+        </div>
+        <div class="module-card-body">
+          <div class="module-card-title">Structurer et finir son roman</div>
+          <div class="module-card-desc">Architecture narrative avancée et techniques pour aller au bout.</div>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-card-head">
+          <div class="module-card-num">03</div>
+          <span class="module-card-icon">✏️</span>
+          <span class="module-card-badge payant">Payant</span>
+        </div>
+        <div class="module-card-body">
+          <div class="module-card-title">Réécriture & révision</div>
+          <div class="module-card-desc">Techniques de révision avec bêta-lecteurs qualifiés.</div>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-card-head">
+          <div class="module-card-num">04</div>
+          <span class="module-card-icon">📦</span>
+          <span class="module-card-badge payant">Payant</span>
+        </div>
+        <div class="module-card-body">
+          <div class="module-card-title">Publier sur Amazon KDP</div>
+          <div class="module-card-desc">De la mise en forme à la mise en vente internationale.</div>
+        </div>
+      </div>
+      <div class="module-card reveal">
+        <div class="module-card-head">
+          <div class="module-card-num">05</div>
+          <span class="module-card-icon">📣</span>
+          <span class="module-card-badge payant">Payant</span>
+        </div>
+        <div class="module-card-body">
+          <div class="module-card-title">Promouvoir son livre</div>
+          <div class="module-card-desc">Stratégies de visibilité et construction d'une audience d'auteur.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GARANTIES ── -->
+<section class="garanties" id="garanties">
+  <div class="section-inner">
+    <p class="section-eyebrow reveal">Nos engagements</p>
+    <h2 class="section-title reveal">Ce que Lectulis <em>garantit</em></h2>
+    <p class="section-sub reveal">Chaque engagement est formalisé dans le cahier des charges partenaire. Vous avez des droits — et nous avons des obligations.</p>
+
+    <div class="garanties-grid">
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">🎓</span>
+        <h3>Formateurs certifiés</h3>
+        <p>Certification Voltaire, expérience pédagogique vérifiée, équipement pro garanti. Sélection rigoureuse et cahier des charges signé.</p>
+      </div>
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">⭐</span>
+        <h3>Note minimale 4/5</h3>
+        <p>Questionnaire de satisfaction après chaque session. Note inférieure à 4/5 → avertissement, suspension ou remplacement du formateur.</p>
+      </div>
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">📊</span>
+        <h3>Rapport post-atelier</h3>
+        <p>Synthèse complète transmise à votre structure sous 5 jours : participants, notes, verbatims, recommandations.</p>
+      </div>
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">🔒</span>
+        <h3>Zéro gestion pour vous</h3>
+        <p>Inscriptions, Zoom, replay, communication, facturation — Lectulis gère tout. Vous vous concentrez sur votre mission.</p>
+      </div>
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">🏷</span>
+        <h3>Co-branding garanti</h3>
+        <p>Votre logo sur tous les supports. La page d'inscription, les visuels réseaux sociaux et les slides portent votre identité.</p>
+      </div>
+      <div class="garantie-card reveal">
+        <span class="garantie-icon">🎁</span>
+        <h3>Module 1 toujours gratuit</h3>
+        <p>Les 3 premières sessions sont intégralement gratuites pour vos membres. Aucun engagement financier en phase pilote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA FINAL ── -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <h2>Prêt à enrichir votre<br><em>programmation littéraire</em> ?</h2>
+    <p>Rejoignez les premiers organismes partenaires de Lectulis. Répondez au Sondage Littéraire en 8 minutes ou contactez-nous directement pour un échange de 30 minutes.</p>
+    <div class="cta-btns">
+      <a href="https://organisme.lectulis.fr" class="btn-cta-primary">
+        📋 Participer au Sondage Littéraire
+      </a>
+      <a href="dossier_partenariat_lectulis.pdf" download="Dossier_Partenariat_Lectulis.pdf" class="btn-cta-ghost">
+        📄 Télécharger le dossier
+      </a>
+      <a href="mailto:contact@lectulis.fr" class="btn-cta-ghost">
+        ✉️ Contacter Lectulis
+      </a>
+    </div>
+    <div class="cta-trust">
+      <span class="cta-trust-item">🔒 Sans engagement</span>
+      <span class="cta-trust-item">📧 Réponse sous 48h</span>
+      <span class="cta-trust-item">🎁 Module 1 offert</span>
+      <span class="cta-trust-item">📄 Dossier PDF téléchargeable</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">Lectulis<span>.</span>fr</div>
+  <div class="footer-links">
+    <a href="https://lectulis.fr">Plateforme auteurs</a>
+    <a href="https://atelier.lectulis.fr">Ateliers</a>
+    <a href="https://organisme.lectulis.fr">Sondage Littéraire</a>
+    <a href="mailto:contact@lectulis.fr">Contact</a>
+  </div>
+  <span class="footer-copy">© 2026 Lectulis.fr — Programme Partenaires</span>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
